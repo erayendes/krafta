@@ -166,6 +166,14 @@ npm run test:playwright
 
 MIT © [Eray Endeş](https://github.com/erayendes). krafta adapts [lintapple](https://github.com/gholtzap/lintapple) (MIT, © Gavin Holtzapple) and [interface-craft](https://github.com/harun-yardimci/interface-craft) (MIT, © Harun Yardimci), and the works interface-craft builds on. See [NOTICE](NOTICE).
 
+## Telemetry
+
+krafta sends anonymous usage data to Google Analytics. Each run sends the command name and its result: pass, findings or error. It also sends the krafta version, your OS and a random install ID.
+
+It never sends URLs, file paths, selectors, rule names, finding counts or page contents. Help, version and unknown commands send nothing.
+
+To turn it off, set `KRAFTA_TELEMETRY=0` or `DO_NOT_TRACK=1`. It is always off in CI, in tests and when krafta runs from a clone of its own repository. The first run prints a one-line notice to stderr, so `--json` output stays clean. Details: [dev/ANALYTICS.md](dev/ANALYTICS.md).
+
 ---
 
 ## Türkçe
@@ -234,6 +242,14 @@ Playwright testlerinde `import { expectUI } from 'krafta/playwright'` ile sayfay
 ### Sınırlar
 
 krafta görsel kaliteyi, doğru ifadeyi veya test kapsamını kanıtlayamaz. Audit ve scan bulguları doğrulanması gereken ipuçlarıdır. Hangi sayfa, durum ve temaları kontrol ettiğinizi belirtin.
+
+### Kullanım verileri
+
+krafta, Google Analytics'e anonim kullanım verisi gönderir. Her çalıştırmada komutun adı ve sonucu (geçti, bulgu var ya da hata) gönderilir. Bunlara krafta sürümü, işletim sistemi ve rastgele bir kurulum kimliği eklenir.
+
+URL, dosya yolu, seçici, kural adı, bulgu sayısı ya da sayfa içeriği hiçbir zaman gönderilmez. Yardım, sürüm ve tanınmayan komutlarda veri gönderilmez.
+
+Kapatmak için `KRAFTA_TELEMETRY=0` ya da `DO_NOT_TRACK=1` ortam değişkenini ayarlayın. CI'da, testlerde ve krafta kendi deposunun yerel kopyasından çalıştığında zaten kapalıdır. İlk çalıştırmada stderr'e tek satırlık bir bilgi yazılır; `--json` çıktısı bozulmaz.
 
 ### Lisans
 

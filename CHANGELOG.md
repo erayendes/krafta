@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Anonymous CLI usage telemetry via GA4 Measurement Protocol, with opt-out controls and a one-time stderr notice. Off in CI, tests and local checkouts.
+
 ## 0.1.0
 
 First release. krafta combines [lintapple](https://github.com/gholtzap/lintapple) and [interface-craft](https://github.com/harun-yardimci/interface-craft) in one package.

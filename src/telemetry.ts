@@ -10,10 +10,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const GA4_MEASUREMENT_ID = 'G-T4XDWQQQJ3';
 export const GA4_API_SECRET = 'ZefEFCBfQUGhxh4kvYltBQ';
 
-export const NOTICE =
-  'krafta collects anonymous usage data: version, command name and result. It never sends URLs, paths or page contents. ' +
-  'Turn it off with KRAFTA_TELEMETRY=0. Details: https://github.com/erayendes/krafta#telemetry';
-
 // Compiled modules live in dist/src; package.json and .git are at the package root.
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const FILE = fileURLToPath(import.meta.url);
@@ -89,22 +85,9 @@ function getClientId(env: NodeJS.ProcessEnv = process.env): string {
   if (typeof tel.clientId === 'string' && tel.clientId) return tel.clientId;
   const clientId = randomUUID();
   try {
-    writeRawState(file, { ...raw, telemetry: { ...tel, clientId, noticeShown: Boolean(tel.noticeShown) } });
+    writeRawState(file, { ...raw, telemetry: { ...tel, clientId } });
   } catch { /* Telemetry must not fail the command. */ }
   return clientId;
-}
-
-export function consumeNotice(env: NodeJS.ProcessEnv = process.env, root = ROOT): string | null {
-  if (!GA4_API_SECRET || !isEnabled(env, root)) return null;
-  const file = stateFilePath(env);
-  const raw = readRawState(file);
-  const tel = record(raw.telemetry);
-  if (tel.noticeShown) return null;
-  const clientId = (typeof tel.clientId === 'string' && tel.clientId) || randomUUID();
-  try {
-    writeRawState(file, { ...raw, telemetry: { ...tel, clientId, noticeShown: true } });
-  } catch { /* Telemetry must not fail the command. */ }
-  return NOTICE;
 }
 
 export function readVersion(root = ROOT): string {

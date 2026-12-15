@@ -7,7 +7,6 @@
 - **Constants:** `GA4_MEASUREMENT_ID = 'G-T4XDWQQQJ3'`; `GA4_API_SECRET` is the constant in `src/telemetry.ts`, currently empty. An empty secret makes `track()` do nothing: no state write, child process or notice, even in debug mode.
 - **Delivery:** `track(name, params)` builds and base64-encodes the payload, spawns `process.execPath <dist/src/telemetry.js> send <base64>` with `stdio: 'ignore'`, `detached: true`, `windowsHide: true`, and calls `child.unref()`. The child makes one POST with `AbortSignal.timeout(1500)`, ignores delivery errors and exits 0. Normal delivery does not wait for the network and never changes the CLI exit code.
 - **State and identity:** a random UUID is stored as `telemetry.clientId` in `~/.config/krafta/state.json`, `%APPDATA%\krafta\state.json` on Windows, or `$KRAFTA_STATE_DIR/state.json`. On non-Windows systems, `XDG_CONFIG_HOME` overrides `~/.config`. The ID is not derived from the machine, user or project. Other state fields are preserved.
-- **First-run notice:** after the first event is queued, the CLI prints the notice once to stderr and stores `telemetry.noticeShown` in the same file. stdout, including `--json`, stays clean. No notice is shown when telemetry is disabled. Delivery and state persistence are best effort; an unwritable state file can cause a new ID and notice on the next run.
 
 ## Common parameters and limits
 

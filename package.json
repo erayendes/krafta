@@ -1,6 +1,6 @@
 {
   "name": "krafta",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Check, audit and scan interfaces against explicit design rules. A CI gate and an agent review in one package.",
   "license": "MIT",
   "author": "Eray Endeş (https://github.com/erayendes)",

@@ -10,7 +10,7 @@
     {
       "name": "krafta",
       "description": "Review, improve, or build interfaces and prove it with measurements: a design-policy gate, a rendered-page audit and a static source scan.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./",
       "category": "design"
     }

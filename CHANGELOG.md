@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - Anonymous CLI usage telemetry via GA4 Measurement Protocol, with opt-out controls and a one-time stderr notice. Off in CI, tests and local checkouts.
 

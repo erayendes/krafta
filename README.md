@@ -172,7 +172,7 @@ krafta sends anonymous usage data to Google Analytics. Each run sends the comman
 
 It never sends URLs, file paths, selectors, rule names, finding counts or page contents. Help, version and unknown commands send nothing.
 
-To turn it off, set `KRAFTA_TELEMETRY=0` or `DO_NOT_TRACK=1`. It is always off in CI, in tests and when krafta runs from a clone of its own repository. The first run prints a one-line notice to stderr, so `--json` output stays clean. Details: [dev/ANALYTICS.md](dev/ANALYTICS.md).
+To turn it off, set `KRAFTA_TELEMETRY=0` or `DO_NOT_TRACK=1`. It is always off in CI, in tests and when krafta runs from a clone of its own repository. Details: [dev/ANALYTICS.md](dev/ANALYTICS.md).
 
 ---
 
@@ -249,7 +249,7 @@ krafta, Google Analytics'e anonim kullanım verisi gönderir. Her çalıştırma
 
 URL, dosya yolu, seçici, kural adı, bulgu sayısı ya da sayfa içeriği hiçbir zaman gönderilmez. Yardım, sürüm ve tanınmayan komutlarda veri gönderilmez.
 
-Kapatmak için `KRAFTA_TELEMETRY=0` ya da `DO_NOT_TRACK=1` ortam değişkenini ayarlayın. CI'da, testlerde ve krafta kendi deposunun yerel kopyasından çalıştığında zaten kapalıdır. İlk çalıştırmada stderr'e tek satırlık bir bilgi yazılır; `--json` çıktısı bozulmaz.
+Kapatmak için `KRAFTA_TELEMETRY=0` ya da `DO_NOT_TRACK=1` ortam değişkenini ayarlayın. CI'da, testlerde ve krafta kendi deposunun yerel kopyasından çalıştığında zaten kapalıdır.
 
 ### Lisans
 

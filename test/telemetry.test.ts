@@ -72,11 +72,10 @@ function runTrack(pkg: string, extra: NodeJS.ProcessEnv = {}) {
     syncBuiltinESMExports();
     const telemetry = await import(${JSON.stringify(url)});
     const sent = telemetry.track('command_used', { cmd: 'scan', result: 'pass' });
-    const notice = telemetry.consumeNotice();
-    console.log(JSON.stringify({ sent, notice, spawns }));
+    console.log(JSON.stringify({ sent, spawns }));
   `], extra);
   assert.equal(result.status, 0, result.stderr);
-  return JSON.parse(result.stdout) as { sent: boolean; notice: string | null; spawns: number };
+  return JSON.parse(result.stdout) as { sent: boolean; spawns: number };
 }
 
 function readEvents(file: string): Payload[] {
@@ -166,13 +165,13 @@ test('telemetry reads package version and recognizes git files and directories',
 test('empty secret is a no-op even with debug and OUT enabled', t => {
   const pkg = installedCopy(t, '');
   for (const debug of ['', '1']) {
-    assert.deepEqual(runTrack(pkg, { KRAFTA_TELEMETRY_DEBUG: debug }), { sent: false, notice: null, spawns: 0 });
+    assert.deepEqual(runTrack(pkg, { KRAFTA_TELEMETRY_DEBUG: debug }), { sent: false, spawns: 0 });
     assert.equal(existsSync(path.join(pkg, 'state')), false);
     assert.equal(existsSync(path.join(pkg, 'events.jsonl')), false);
   }
 });
 
-test('opt-out variables beat debug and cause no state, spawn or notice', t => {
+test('opt-out variables beat debug and cause no state or spawn', t => {
   const pkg = installedCopy(t);
   const cases: NodeJS.ProcessEnv[] = [
     { KRAFTA_TELEMETRY: '0' }, { KRAFTA_TELEMETRY: 'false' }, { KRAFTA_TELEMETRY: ' OFF ' },
@@ -181,7 +180,7 @@ test('opt-out variables beat debug and cause no state, spawn or notice', t => {
   for (const extra of cases) {
     assert.equal(telemetry.isOptedOut(extra), true);
     for (const debug of ['', '1']) {
-      assert.deepEqual(runTrack(pkg, { ...extra, KRAFTA_TELEMETRY_DEBUG: debug }), { sent: false, notice: null, spawns: 0 });
+      assert.deepEqual(runTrack(pkg, { ...extra, KRAFTA_TELEMETRY_DEBUG: debug }), { sent: false, spawns: 0 });
       assert.equal(existsSync(path.join(pkg, 'state')), false);
       assert.equal(existsSync(path.join(pkg, 'events.jsonl')), false);
     }
@@ -192,33 +191,33 @@ test('opt-out variables beat debug and cause no state, spawn or notice', t => {
 test('CI, test runners and local checkouts are gated; debug lifts only those gates', t => {
   const pkg = installedCopy(t);
   for (const extra of [{ CI: '1' }, { CI: '0' }, { NODE_ENV: 'test' }, { NODE_TEST_CONTEXT: 'child-v8' }]) {
-    assert.deepEqual(runTrack(pkg, extra), { sent: false, notice: null, spawns: 0 });
+    assert.deepEqual(runTrack(pkg, extra), { sent: false, spawns: 0 });
     assert.equal(existsSync(path.join(pkg, 'state')), false);
     assert.equal(existsSync(path.join(pkg, 'events.jsonl')), false);
   }
   writeFileSync(path.join(pkg, '.git'), 'gitdir: /unused\n');
-  assert.deepEqual(runTrack(pkg), { sent: false, notice: null, spawns: 0 });
+  assert.deepEqual(runTrack(pkg), { sent: false, spawns: 0 });
   assert.equal(existsSync(path.join(pkg, 'state')), false);
   assert.equal(existsSync(path.join(pkg, 'events.jsonl')), false);
   const debug = runTrack(pkg, { CI: '1', NODE_ENV: 'test', NODE_TEST_CONTEXT: 'child-v8', KRAFTA_TELEMETRY_DEBUG: '1' });
-  assert.deepEqual(debug, { sent: true, notice: telemetry.NOTICE, spawns: 1 });
+  assert.deepEqual(debug, { sent: true, spawns: 1 });
   assert.equal(readEvents(path.join(pkg, 'events.jsonl')).length, 1);
 });
 
-test('detached sender uses OUT, persists a random ID, preserves state and consumes notice once', async t => {
+test('detached sender uses OUT, persists a random ID and preserves state', async t => {
   const pkg = installedCopy(t);
   const state = path.join(pkg, 'state');
   mkdirSync(state);
   writeFileSync(path.join(state, 'state.json'), JSON.stringify({ kept: 'value', telemetry: { kept: true } }));
-  assert.deepEqual(runTrack(pkg), { sent: true, notice: telemetry.NOTICE, spawns: 1 });
-  assert.deepEqual(runTrack(pkg), { sent: true, notice: null, spawns: 1 });
+  assert.deepEqual(runTrack(pkg), { sent: true, spawns: 1 });
+  assert.deepEqual(runTrack(pkg), { sent: true, spawns: 1 });
   const file = path.join(pkg, 'events.jsonl');
   const events = await waitForCount(file, 2);
   assert.equal(events.length, 2);
   assert.match(events[0].client_id, UUID_RE);
   assert.equal(events[0].client_id, events[1].client_id);
-  const raw = JSON.parse(readFileSync(path.join(state, 'state.json'), 'utf8')) as { kept: string; telemetry: { kept: boolean; clientId: string; noticeShown: boolean } };
-  assert.deepEqual(raw, { kept: 'value', telemetry: { kept: true, clientId: events[0].client_id, noticeShown: true } });
+  const raw = JSON.parse(readFileSync(path.join(state, 'state.json'), 'utf8')) as { kept: string; telemetry: { kept: boolean; clientId: string } };
+  assert.deepEqual(raw, { kept: 'value', telemetry: { kept: true, clientId: events[0].client_id } });
   for (const event of events) {
     assert.deepEqual(Object.keys(event).sort(), ['client_id', 'events', 'user_properties']);
     assert.equal(event.events.length, 1);
@@ -266,7 +265,6 @@ test('CLI sends one command/result event at exit and keeps help, unknown command
   for (const args of [[], ['--help'], ['-h'], ['--version'], ['-v'], ['scan', '--help'], ['unknown'], ['constructor'], ['__proto__']]) {
     const result = run(args);
     assert.equal(result.status, !args.length || ['unknown', 'constructor', '__proto__'].includes(args[0]) ? 2 : 0, result.stderr);
-    assert.equal(result.stderr.includes(telemetry.NOTICE), false);
   }
   assert.equal(existsSync(out), false);
   assert.equal(existsSync(path.join(pkg, 'state')), false);
@@ -285,8 +283,6 @@ test('CLI sends one command/result event at exit and keeps help, unknown command
   for (const [i, entry] of cases.entries()) {
     const result = run(entry.args);
     assert.equal(result.status, entry.code, result.stderr);
-    assert.equal(result.stderr.split(telemetry.NOTICE).length - 1, i === 0 ? 1 : 0);
-    assert.equal(result.stdout.includes(telemetry.NOTICE), false);
     if (entry.args.includes('--json')) assert.ok(JSON.parse(result.stdout));
     assert.equal((await waitForCount(out, i + 1)).length, i + 1);
   }
@@ -309,7 +305,6 @@ test('CLI sends one command/result event at exit and keeps help, unknown command
   });
   assert.equal(disabled.status, 1);
   assert.ok(JSON.parse(disabled.stdout));
-  assert.equal(disabled.stderr.includes(telemetry.NOTICE), false);
   assert.equal(existsSync(disabledState), false);
   assert.equal(existsSync(disabledOut), false);
 });

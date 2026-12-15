@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import { writeSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { validateInteractions } from '../src/check/interactions.js';
@@ -11,7 +10,7 @@ import { loadConfig, parseJson } from '../src/config.js';
 import { initProject, installSkill } from '../src/project.js';
 import { resolveTarget } from '../src/target.js';
 import { formatCliError } from '../src/cli-error.js';
-import { track, consumeNotice } from '../src/telemetry.js';
+import { track } from '../src/telemetry.js';
 import type { Scanner, ScanSeverity } from '../src/scan/types.js';
 import type { Scheme } from '../src/theme.js';
 
@@ -95,9 +94,7 @@ try {
   if (!Object.hasOwn(ALLOWED, command)) throw new Error(`Unknown command: ${command}. Use check, audit, scan, tile, init or skill. Run krafta --help for usage.`);
   process.once('exit', code => {
     try {
-      if (!track('command_used', { cmd: command, result: code === 0 ? 'pass' : code === 1 ? 'findings' : 'error' })) return;
-      const notice = consumeNotice();
-      if (notice) writeSync(process.stderr.fd, notice + '\n');
+      track('command_used', { cmd: command, result: code === 0 ? 'pass' : code === 1 ? 'findings' : 'error' });
     } catch { /* Telemetry must not change the command's result. */ }
   });
   const p = parse(command, args.slice(1));

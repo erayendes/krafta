@@ -10,7 +10,7 @@ authors:
 repository-code: "https://github.com/erayendes/krafta"
 url: "https://github.com/erayendes/krafta"
 license: MIT
-version: "0.1.1"
+version: "0.1.2"
 keywords:
   - ui
   - ux

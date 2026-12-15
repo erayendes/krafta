@@ -1,6 +1,6 @@
 {
   "name": "krafta",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Review, improve, or build interfaces and prove it with measurements: a design-policy gate, a rendered-page audit and a static source scan.",
   "author": {
     "name": "Eray Endeş",

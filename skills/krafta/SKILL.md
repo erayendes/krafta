@@ -1,6 +1,6 @@
 ---
 name: krafta
-description: Review, improve, or build an interface, and prove it with measurements. Runs the krafta gate (design-policy rules that fail CI), a rendered-page audit (screenshots, tiles, overlap, contrast, alignment, focus, stress text) and a static scan of SwiftUI, Compose, XML, CSS and Tailwind source. Use for "review this screen/UX", "improve this interface", "make this form/onboarding/checkout better", "UX audit", "fix the empty/error/loading states", "check dark/light mode", "cards have different heights", "button does nothing / tap opens the wrong thing", "breaks on iPad/small screens", "inconsistent spacing/fonts", "looks generic / AI-made", "run krafta", "lint the UI", "arayüzü iyileştir", "bu ekranı incele", "dark/light mode tutarsızlıklarını denetle", "kartlar aynı boyda değil", "buton tıklanmıyor", "çok jenerik duruyor", "gözden kaçan şeyler var". For copy-only requests, load only the microcopy reference. Not for backend-only work or marketing copy.
+description: Review, improve, or build an interface, and prove it with measurements. Runs the krafta gate (design-policy rules that fail CI), a rendered-page audit (screenshots, tiles, overlap, contrast, alignment, focus, stress text) and a static scan of SwiftUI, Compose, XML, CSS and Tailwind source. Use for "review this screen/UX", "improve this interface", "make this form/onboarding/checkout better", "UX audit", "fix the empty/error/loading states", "check dark/light mode", "cards have different heights", "button does nothing / tap opens the wrong thing", "add haptics/sound", "when to ask for notifications", "breaks on iPad/small screens", "inconsistent spacing/fonts", "looks generic / AI-made", "run krafta", "lint the UI", "arayüzü iyileştir", "bu ekranı incele", "dark/light mode tutarsızlıklarını denetle", "kartlar aynı boyda değil", "buton tıklanmıyor", "titreşim/ses ekle", "bildirim izni", "çok jenerik duruyor", "gözden kaçan şeyler var". For copy-only requests, load only the microcopy reference. Not for backend-only work or marketing copy.
 ---
 
 # krafta
@@ -11,7 +11,7 @@ krafta has three tools. Use the one that answers the question, and say which one
 | --- | --- | --- |
 | `npx krafta check [url]` | Does the page follow the project's design policy? | Pass or fail. Exit 0: passed, 1: findings, 2: did not finish. This is the CI gate. |
 | `npx krafta audit [url \| file.html]` | What does the rendered page get wrong that a glance misses? | `krafta-audit/report.md`, screenshots, an annotated screenshot and zoomed tiles. Gate findings appear first. |
-| `npx krafta scan [path]` | Where in the source are the theme mixes, token drift and hit-area bugs? | File and line leads for SwiftUI, Compose, Android XML, CSS and Tailwind. |
+| `npx krafta scan [path]` | Where in the source are the theme mixes, token drift, hit-area bugs, and haptic, sound and notification problems? | File and line leads for SwiftUI, Compose, Android XML, CSS and Tailwind. |
 
 The page URL defaults to `url` in `krafta.config.json`. If the project has no config, run `npx krafta init` only when the user agrees, because it adds a file and npm scripts.
 
@@ -41,6 +41,7 @@ Gate findings come from the project's policy in `krafta.config.json` (fonts, typ
    - `npx krafta scan <ui-source-dir> --scanners theme` when the product has light and dark appearances.
    - `npx krafta scan <ui-source-dir> --scanners tokens` on broad reviews or "inconsistent spacing/fonts" complaints.
    - `npx krafta scan <ui-source-dir> --scanners hit-area` on broad reviews and whenever a control "does nothing" or a tap opens the wrong thing.
+   - `npx krafta scan <ui-source-dir> --scanners feedback` on broad native reviews and whenever the task touches haptics, sound or notifications.
    A deliberate exception in source takes a reason: `// krafta-ignore theme/fixed-bg: brand banner keeps white text`. Add one only with the user's agreement.
 5. **Implement** the cheapest fix that solves the problem, in this order: delete something → use the platform's native behavior → reuse an existing token or component → correct a value → add something new. Work with the existing design language, tokens, components and dependencies. Before using a platform or library API, check the project's deployment target and dependency versions and confirm availability in current docs. When advice conflicts: user intent > accessibility > platform conventions > existing system > aesthetics. Do not add a library just for polish.
 6. **Verify** proportionally. Never claim a check you did not run.
@@ -61,6 +62,7 @@ Gate findings come from the project's policy in `krafta.config.json` (fonts, typ
 - [Generic tells](references/generic-tells.md): surface types (operate/persuade/read), direction before code, generic-look tells and copy tells (EN/TR).
 - [Visual craft](references/visual-craft.md): design-token consistency, surface separation (tone / line / shadow), radius, typography and spacing values, motion, hit areas, performance.
 - [Interaction and feedback](references/interaction-and-feedback.md): ten Nielsen heuristics, forms, navigation, states, recovery, help.
+- [Haptics, sound and notifications](references/haptics-sound-notifications.md): which event gets which haptic or sound, silent switch and system settings, when to ask for notification permission, channels and grouping, device-only checks.
 - [Cognitive principles](references/cognitive-principles.md): Laws of UX: choice, memory, grouping, progress, attention.
 - [Microcopy](references/microcopy.md): labels, buttons, helper text, errors, empty states, confirmations, localization (including Turkish).
 - [Theming](references/theming.md): light/dark consistency, fixed vs adaptive color pairing, overlays, assets.

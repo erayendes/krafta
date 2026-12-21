@@ -28,9 +28,9 @@ Usage:
       report.md, report.json, screenshots, an annotated screenshot and zoomed tiles.
       Exit 0: the audit finished, 2: no run finished.
 
-  krafta scan [path ...] [--scanners theme,tokens,hit-area] [--grid n] [--fail-on high|warn|info|never] [--json]
+  krafta scan [path ...] [--scanners theme,tokens,hit-area,feedback] [--grid n] [--fail-on high|warn|info|never] [--json]
       Static scan of SwiftUI, Compose, Android XML, CSS and Tailwind source for theme mixes,
-      token drift and hit areas. Exit 0: passed, 1: findings at or above --fail-on, 2: error.
+      token drift, hit areas and feedback (haptics, sound, notification asks). Exit 0: passed, 1: findings at or above --fail-on, 2: error.
 
   krafta tile <image> [--out dir]     Cut a screenshot into zoomed tiles for a region scan.
   krafta init [--skill]               Create krafta.config.json and npm scripts. --skill copies the agent skill.

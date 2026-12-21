@@ -24,6 +24,9 @@ A signifier should communicate the action before interaction. Use established bu
 ## State and recovery
 Build the states that the real data flow needs: initial, empty, loading, partial, success and failure. Preserve input after recoverable errors; offer retry when meaningful. Prevent duplicate submissions while pending, but communicate why an action is unavailable. Only claim completion after confirmed success. Undo is often less disruptive than repeated confirmation; use explicit consequence confirmation for costly irreversible actions.
 
+## Haptics, sound and notifications
+Feedback the user feels or hears, and notifications, have their own reference: [haptics, sound and notifications](haptics-sound-notifications.md).
+
 ## Interactive states and modern primitives
 - Every control has **8 states** to design and check: default, hover, focus-visible, active, disabled, loading, error, success.
 - Focus ring via `:focus-visible`: 2px outline, 2px offset, ≥ 3:1 against the background **in both themes**. Never `outline: none` without a replacement.

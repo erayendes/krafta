@@ -1,5 +1,5 @@
 export type ScanSeverity = 'high' | 'warn' | 'info';
-export type Scanner = 'theme' | 'tokens' | 'hit-area';
+export type Scanner = 'theme' | 'tokens' | 'hit-area' | 'feedback';
 
 export interface ScanHit {
   severity: ScanSeverity;

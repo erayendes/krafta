@@ -492,13 +492,15 @@
             "enum": [
               "theme",
               "tokens",
-              "hit-area"
+              "hit-area",
+              "feedback"
             ]
           },
           "default": [
             "theme",
             "tokens",
-            "hit-area"
+            "hit-area",
+            "feedback"
           ]
         },
         "grid": {
@@ -561,7 +563,11 @@
                     "hit-area/clip-overflow",
                     "hit-area/small-target",
                     "hit-area/tap-catcher",
-                    "hit-area/overlay-hit"
+                    "hit-area/overlay-hit",
+                    "feedback/notification-at-launch",
+                    "feedback/sound-ignores-silent",
+                    "feedback/haptic-type",
+                    "feedback/vibrate-only"
                   ]
                 }
               },

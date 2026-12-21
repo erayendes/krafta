@@ -100,6 +100,22 @@ test('scan fails only at or above the failOn severity', async () => {
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
+const feedbackFixtures = fileURLToPath(new URL('../../test/fixtures/feedback/', import.meta.url));
+
+test('scan finds feedback leads: early notification asks, silent-switch sounds, haptic types, vibrate', async () => {
+  const report = await scanPath(feedbackFixtures, { scanners: ['feedback'] });
+  assert.deepEqual(report.hits.map(key).sort(), [
+    'feedback/haptic-type android/Row.kt:2',
+    'feedback/notification-at-launch android/MainActivity.kt:4',
+    'feedback/notification-at-launch ios/DemoApp.swift:7',
+    'feedback/notification-at-launch web/Banner.tsx:3',
+    'feedback/sound-ignores-silent ios/DemoApp.swift:8',
+    'feedback/vibrate-only web/Banner.tsx:5',
+  ]);
+  // None of them is high: the default failOn does not fail on feedback leads.
+  assert.equal(report.failed, false);
+});
+
 test('scan settings and globs are validated', () => {
   assert.throws(() => validateScanSettings({ scanners: ['lint'] }), /scan\.scanners/);
   assert.throws(() => validateScanSettings({ failOn: 'error' }), /failOn/);

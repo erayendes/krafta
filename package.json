@@ -46,6 +46,7 @@
     "NOTICE"
   ],
   "scripts": {
+    "set-version": "node scripts/set-version.mjs",
     "build": "tsc && node -e \"for (const f of ['good.html', 'ui.css']) require('fs').cpSync('examples/' + f, 'dist/examples/' + f)\"",
     "typecheck": "tsc --noEmit",
     "test": "npm run build && node --test --test-concurrency=2 dist/test/*.test.js",

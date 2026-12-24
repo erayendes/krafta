@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- `krafta scan` has a new `feedback` scanner. It runs by default and finds:
+  - notification permission asked at launch;
+  - interface sounds that still play when the silent switch is on;
+  - a long-press haptic on a normal tap;
+  - `navigator.vibrate` with no visible change alongside it.
+
+  Its findings are warnings and info, so the default `--fail-on high` does not fail on them.
+- New skill reference: haptics, sound and notifications. It covers which event gets which feedback and when to ask for notification permission. It also lists what to check on a device.
+
 ## 0.1.2
 
 - No telemetry notice on first run. The README explains what is collected and how to turn it off.

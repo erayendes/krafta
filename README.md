@@ -19,7 +19,7 @@ krafta keeps both strengths and joins them: one config, one browser pass, one re
 | --- | --- | --- |
 | `krafta check` | Does the page follow our design policy? | Pass or fail. Exit 0, 1 or 2. Use it in CI. |
 | `krafta audit` | What does the rendered page get wrong that a glance misses? | `report.md`, screenshots, an annotated screenshot and zoomed tiles. Gate findings come first. |
-| `krafta scan` | Where in the source are the theme mixes, token drift and hit-area bugs? | File and line leads for SwiftUI, Compose, Android XML, CSS and Tailwind. |
+| `krafta scan` | Where in the source are the theme mixes, token drift, hit-area bugs, and haptic, sound and notification problems? | File and line leads for SwiftUI, Compose, Android XML, CSS and Tailwind. |
 
 ### Install
 
@@ -191,7 +191,7 @@ krafta ikisinin de güçlü yanını korur ve birleştirir: tek yapılandırma, 
 | --- | --- | --- |
 | `krafta check` | Sayfa tasarım politikamıza uyuyor mu? | Geçti ya da kaldı. Çıkış kodu 0, 1 veya 2. CI'da kullanın. |
 | `krafta audit` | Çizilen sayfada göz atınca kaçan neler var? | `report.md`, ekran görüntüleri, numaralı ekran görüntüsü ve yakınlaştırılmış karolar. Kapı bulguları en üstte. |
-| `krafta scan` | Kaynak kodda tema karışıklıkları, token sapmaları ve dokunma alanı hataları nerede? | SwiftUI, Compose, Android XML, CSS ve Tailwind için dosya ve satır ipuçları. |
+| `krafta scan` | Kaynak kodda tema karışıklıkları, token sapmaları, dokunma alanı hataları ile titreşim, ses ve bildirim sorunları nerede? | SwiftUI, Compose, Android XML, CSS ve Tailwind için dosya ve satır ipuçları. |
 
 ### Kurulum
 

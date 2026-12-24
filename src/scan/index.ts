@@ -3,14 +3,16 @@ import { collectFiles, globToRegExp } from './files.js';
 import { scanTheme } from './theme.js';
 import { scanTokens } from './tokens.js';
 import { scanHitAreas } from './hit-area.js';
+import { scanFeedback } from './feedback.js';
 export type * from './types.js';
 
-export const scanners: readonly Scanner[] = ['theme', 'tokens', 'hit-area'];
+export const scanners: readonly Scanner[] = ['theme', 'tokens', 'hit-area', 'feedback'];
 export const scanRuleIds = [
   'theme/fixed-bg', 'theme/fixed-stroke', 'theme/scheme-override', 'theme/mix', 'theme/fixed-color', 'theme/tw-no-dark', 'theme/tw-mix',
   'theme/inline-color', 'theme/class-override', 'theme/asset-no-dark', 'theme/android-no-night', 'theme/web-no-color-scheme',
   'tokens/fixed-font', 'tokens/off-grid', 'tokens/one-off', 'tokens/sprawl',
   'hit-area/clip-overflow', 'hit-area/small-target', 'hit-area/tap-catcher', 'hit-area/overlay-hit',
+  'feedback/notification-at-launch', 'feedback/sound-ignores-silent', 'feedback/haptic-type', 'feedback/vibrate-only',
 ] as const;
 export const defaultScanSettings: ScanSettings = { paths: ['.'], scanners: [...scanners], grid: 4, maxPerRule: 40, failOn: 'high', exceptions: [] };
 const ORDER: Record<ScanSeverity, number> = { high: 0, warn: 1, info: 2 };
@@ -45,6 +47,7 @@ export async function scanPath(root: string, input: Partial<ScanSettings> = {}):
   const tokens = scanTokens(files, settings.grid);
   if (settings.scanners.includes('tokens')) all.push(...tokens.hits);
   if (settings.scanners.includes('hit-area')) all.push(...scanHitAreas(files));
+  if (settings.scanners.includes('feedback')) all.push(...scanFeedback(files));
 
   const byRel = new Map(files.map(f => [f.rel, f]));
   const exceptions = settings.exceptions.map(e => ({ ...e, pattern: globToRegExp(e.path) }));
